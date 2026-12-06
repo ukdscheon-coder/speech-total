@@ -1,6 +1,6 @@
-// Vercel Node entry for /api/transcribe. Logic lives in server/transcribe.ts (Web-standard Request/Response).
+// Vercel entry for /api/transcribe. Logic lives in server/transcribe.ts (Web-standard Request/Response).
 import handler from '../server/transcribe';
 
-export default function route(request: Request): Promise<Response> {
-  return handler(request);
-}
+export const GET = handler;
+export const POST = handler;
+export const OPTIONS = handler;

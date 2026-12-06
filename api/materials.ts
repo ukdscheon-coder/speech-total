@@ -1,6 +1,6 @@
-// Vercel Node entry for /api/materials. Logic lives in server/materials.ts (Web-standard Request/Response).
+// Vercel entry for /api/materials. Logic lives in server/materials.ts (Web-standard Request/Response).
 import handler from '../server/materials';
 
-export default function route(request: Request): Promise<Response> {
-  return handler(request);
-}
+export const GET = handler;
+export const POST = handler;
+export const OPTIONS = handler;
