@@ -33,7 +33,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p netlify/functions/tsconfig.json",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p server/tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "build:web": "expo export -p web",
     "dev:netlify": "npx netlify-cli dev",

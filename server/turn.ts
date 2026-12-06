@@ -1,6 +1,6 @@
 import type { Config } from '@netlify/functions';
-import { DEFAULT_MAX_TURNS } from '../../src/core/modes';
-import type { TurnRequest } from '../../src/core/types';
+import { DEFAULT_MAX_TURNS } from '../src/core/modes';
+import type { TurnRequest } from '../src/core/types';
 import { aiAvailable, generateJson } from './_lib/ai';
 import { demoTurn } from './_lib/demo';
 import { HttpError, handler, json, rateLimit, readJson, str, validateAudio } from './_lib/http';

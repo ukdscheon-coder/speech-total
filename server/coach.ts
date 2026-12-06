@@ -1,13 +1,13 @@
 import type { Config } from '@netlify/functions';
-import { isModeId } from '../../src/core/modes';
-import type { CoachRequest } from '../../src/core/types';
+import { isModeId } from '../src/core/modes';
+import type { CoachRequest } from '../src/core/types';
 import { aiAvailable, generateJson } from './_lib/ai';
 import { demoReport } from './_lib/demo';
 import { HttpError, handler, json, rateLimit, readJson } from './_lib/http';
 import { normalizeReport } from './_lib/normalize';
 import { coachPrompt } from './_lib/prompts';
 import { coachSchema } from './_lib/schemas';
-import { MODES } from '../../src/core/modes';
+import { MODES } from '../src/core/modes';
 
 /** POST /api/coach CoachRequest → CoachReport (내용 + 전달 종합 멘토링 리포트) */
 export default handler(async (req) => {

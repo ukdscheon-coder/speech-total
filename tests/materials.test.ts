@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { analyzeFormat, checkAmounts, buildFormatProfile } from '../netlify/functions/_lib/format-profile.js';
+import { analyzeFormat, checkAmounts, buildFormatProfile } from '../server/_lib/format-profile.js';
 
 // 합성 예시 (실제 문서가 아님). 이름과 금액은 모두 임의 값.
 const DRAFT = [

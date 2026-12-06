@@ -1,5 +1,5 @@
-import { MODES, getScenario } from '../../../src/core/modes';
-import type { CoachRequest, TurnRequest } from '../../../src/core/types';
+import { MODES, getScenario } from '../../src/core/modes';
+import type { CoachRequest, TurnRequest } from '../../src/core/types';
 
 /**
  * 데모 모드: AI 키가 없을 때도 앱 전체 흐름을 체험할 수 있도록

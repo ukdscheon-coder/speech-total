@@ -1,4 +1,4 @@
-import type { AudioPayload } from '../../../src/core/types';
+import type { AudioPayload } from '../../src/core/types';
 
 /** 공통 HTTP 유틸: JSON 응답, CORS(네이티브 앱에서 호출), 입력 검증 */
 export const CORS = {

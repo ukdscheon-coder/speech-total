@@ -1,5 +1,5 @@
-import { MODES, getScenario } from '../../../src/core/modes';
-import type { CoachRequest, ModeId, TurnRequest } from '../../../src/core/types';
+import { MODES, getScenario } from '../../src/core/modes';
+import type { CoachRequest, ModeId, TurnRequest } from '../../src/core/types';
 
 /**
  * 프롬프트 설계 원칙 (docs/PROMPTS.md 에 상세 설명)

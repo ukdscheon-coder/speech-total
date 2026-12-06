@@ -1,5 +1,5 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import type { AudioPayload } from '../../../src/core/types';
+import type { AudioPayload } from '../../src/core/types';
 
 /**
  * AI 제공자 어댑터.

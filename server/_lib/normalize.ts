@@ -1,5 +1,5 @@
-import { MODES } from '../../../src/core/modes';
-import type { CoachReport, CoachRequest, Segment, TranscriptResult, TurnResponse } from '../../../src/core/types';
+import { MODES } from '../../src/core/modes';
+import type { CoachReport, CoachRequest, Segment, TranscriptResult, TurnResponse } from '../../src/core/types';
 
 const s = (v: unknown, d = '') => (typeof v === 'string' ? v.trim() : d);
 /** 앱이 따옴표로 감싸 보여 주므로 AI가 붙인 따옴표는 제거 */

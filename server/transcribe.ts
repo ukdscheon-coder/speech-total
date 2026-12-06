@@ -1,6 +1,6 @@
 import type { Config } from '@netlify/functions';
-import { isModeId } from '../../src/core/modes';
-import type { AudioPayload, ModeId } from '../../src/core/types';
+import { isModeId } from '../src/core/modes';
+import type { AudioPayload, ModeId } from '../src/core/types';
 import { aiAvailable, generateJson } from './_lib/ai';
 import { demoTranscript } from './_lib/demo';
 import { handler, json, rateLimit, readJson, str, validateAudio } from './_lib/http';
