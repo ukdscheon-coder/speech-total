@@ -1,4 +1,8 @@
-// Vercel entry for /api/health. The logic lives in netlify/functions/health.mts (shared runtime, Web-standard Request/Response).
-export { default } from '../server/health.ts';
+// Vercel Edge entry for /api/health. Logic lives in server/health.ts (Web-standard Request/Response).
+import handler from '../server/health.ts';
 
 export const config = { runtime: 'edge' };
+
+export default function route(request: Request): Promise<Response> {
+  return handler(request);
+}

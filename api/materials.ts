@@ -1,4 +1,8 @@
-// Vercel entry for /api/materials. The logic lives in netlify/functions/materials.mts (shared runtime, Web-standard Request/Response).
-export { default } from '../server/materials.ts';
+// Vercel Edge entry for /api/materials. Logic lives in server/materials.ts (Web-standard Request/Response).
+import handler from '../server/materials.ts';
 
 export const config = { runtime: 'edge' };
+
+export default function route(request: Request): Promise<Response> {
+  return handler(request);
+}

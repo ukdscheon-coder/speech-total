@@ -1,4 +1,8 @@
-// Vercel entry for /api/coach. The logic lives in netlify/functions/coach.mts (shared runtime, Web-standard Request/Response).
-export { default } from '../server/coach.ts';
+// Vercel Edge entry for /api/coach. Logic lives in server/coach.ts (Web-standard Request/Response).
+import handler from '../server/coach.ts';
 
 export const config = { runtime: 'edge' };
+
+export default function route(request: Request): Promise<Response> {
+  return handler(request);
+}
