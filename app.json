@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Speech Grok",
+    "slug": "speech-grok",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ukdscheon.speechgrok",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "말하기 분석을 위해 마이크로 음성을 녹음합니다."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#7C3AED",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ukdscheon.speechgrok",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "static",
+      "bundler": "metro",
+      "name": "Speech Grok",
+      "shortName": "Speech Grok",
+      "themeColor": "#0B1020",
+      "backgroundColor": "#0B1020",
+      "lang": "ko"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "말하기 분석을 위해 마이크로 음성을 녹음합니다."
+        }
+      ]
+    ],
+    "scheme": "speechgrok",
+    "backgroundColor": "#0B1020",
+    "description": "AI 말하기 멘토 – 발표·인터뷰·대화·지식 설명 코칭",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1020"
+    },
+    "extra": {
+      "apiBase": "https://speech-grok.netlify.app"
+    }
+  }
+}
