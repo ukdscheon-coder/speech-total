@@ -1,5 +1,6 @@
 import { MODES, getScenario } from '../../src/core/modes';
-import type { CoachRequest, ModeId, TurnRequest } from '../../src/core/types';
+import { langRules } from '../../src/core/languages';
+import type { CoachRequest, ModeId, SessionContext, TurnRequest } from '../../src/core/types';
 
 /**
  * 프롬프트 설계 원칙 (docs/PROMPTS.md 에 상세 설명)
@@ -26,10 +27,11 @@ export function transcribePrompt(mode: ModeId, languageHint?: string) {
   };
 }
 
-function coachSystem(mode: ModeId) {
+
+function coachSystem(mode: ModeId, ctx: SessionContext, scenarioLang: 'ko' | 'en') {
   const m = MODES[mode];
   return [
-    '당신은 "Grok 코치"입니다. 발표·인터뷰·대화·지식 설명을 듣고 성장시키는 한국어 말하기 멘토입니다.',
+    '당신은 "말하기 코치"입니다. 발표·인터뷰·대화·지식 설명을 듣고 성장시키는 말하기 멘토입니다. 외국어를 배우는 학습자도 돕습니다.',
     'AI가 글을 대신 써 주는 시대에는 "직접 말로 설명할 수 있는가"가 실력과 작성 여부를 증명합니다. 이 관점에서 내용(무엇을)과 전달(어떻게)을 함께 평가하세요.',
     '원칙:',
     '- 칭찬으로 시작하되 구체적으로. 사용자의 실제 문장을 짧게 인용해 근거를 대세요.',
@@ -39,7 +41,7 @@ function coachSystem(mode: ModeId) {
     '- drills 는 1~3분짜리 연습 2~3개. nextGoal 은 다음 세션에서 측정 가능한 목표 한 줄.',
     '- recurringIssues 가 있으면 반복 패턴임을 부드럽게 짚어 주세요.',
     `- 평가 축(scores.key): ${m.rubric.map((r) => `${r.key}(${r.label})`).join(', ')} — 모두 0~100 점수와 한 줄 코멘트.`,
-    '- 영어 시나리오라도 피드백 설명은 한국어로, rewrite 와 example 은 영어로 쓰세요.',
+    ...langRules(ctx, scenarioLang),
     '- 전사문이 매우 짧거나 비어 있으면 점수를 낮게 주고, 더 길게 말해 달라고 안내하세요.',
     SAFETY,
   ].join('\n');
@@ -70,7 +72,7 @@ export function coachPrompt(req: CoachRequest) {
     dialogue: req.turns?.slice(-24),
   };
   return {
-    system: coachSystem(req.mode),
+    system: coachSystem(req.mode, req.context, sc.language),
     prompt: `${modeGuide[req.mode]}\n\n<data>\n${JSON.stringify(payload)}\n</data>\n\nJSON 으로만 답하세요.`,
   };
 }
@@ -80,7 +82,6 @@ export function turnPrompt(req: TurnRequest) {
   const answered = req.history.filter((t) => t.role === 'user').length + (req.audio || req.text ? 1 : 0);
   const isOpening = req.history.length === 0 && !req.audio && !req.text;
   const isLast = answered >= req.maxTurns;
-  const en = sc.language === 'en';
   const roleGuide =
     req.mode === 'proof'
       ? [
@@ -99,7 +100,7 @@ export function turnPrompt(req: TurnRequest) {
   const system = [
     `역할: ${sc.persona}. 시나리오: ${sc.label}. 평가 초점: ${sc.focus.join(', ')}.`,
     ...roleGuide,
-    en ? '- 질문(next.question)은 영어로, feedback 은 한국어로 쓰세요.' : '- 모든 출력은 한국어로, 자연스러운 존댓말 구어체로 쓰세요. 질문은 소리 내어 읽히므로 괄호·기호·목록을 쓰지 마세요.',
+    ...langRules(req.context, sc.language),
     '- 오디오가 있으면 userTranscript 에 군말까지 그대로 전사하고, 그 내용을 기준으로 평가하세요.',
     '- feedback: 방금 답변에 대한 구체적인 한 줄 코칭(좋았던 점 또는 고칠 점 하나). 첫 질문이면 빈 문자열.',
     '- turnScore: 방금 답변의 질 0~100 (첫 질문이면 0).',

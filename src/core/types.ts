@@ -1,3 +1,4 @@
+import type { LangCode } from './languages';
 /**
  * 앱(클라이언트)과 서버리스 함수가 함께 쓰는 도메인 타입.
  * 이 폴더(src/core)는 React Native / Node 어디에도 의존하지 않는 순수 TS 입니다.
@@ -139,8 +140,12 @@ export interface SessionContext {
   topic?: string;
   /** 발표 대본, 지원 직무, 또는 '내가 쓴 글' 원문 */
   material?: string;
-  /** 영어/한국어 연습 언어 */
+  /** 영어/한국어 연습 언어 (이전 버전 호환용). targetLang 이 있으면 그것을 씁니다. */
   language?: 'ko' | 'en';
+  /** 말하는 연습 언어: 질문과 예시 문장이 이 언어로 나옵니다 */
+  targetLang?: LangCode;
+  /** 피드백 언어: 학습자의 모국어를 권장합니다 */
+  feedbackLang?: LangCode;
 }
 
 export interface CoachRequest {

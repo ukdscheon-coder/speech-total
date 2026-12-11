@@ -8,7 +8,7 @@ import type { AudioPayload, CoachReport, CoachRequest, ModeId, TranscriptResult,
  * - 네이티브 앱: app.json extra.apiBase (또는 EXPO_PUBLIC_API_BASE) 의 Netlify 주소 호출
  */
 const NATIVE_BASE =
-  process.env.EXPO_PUBLIC_API_BASE ?? (Constants.expoConfig?.extra as { apiBase?: string } | undefined)?.apiBase ?? 'https://speech-grok.netlify.app';
+  process.env.EXPO_PUBLIC_API_BASE ?? (Constants.expoConfig?.extra as { apiBase?: string } | undefined)?.apiBase ?? 'https://speech-coach-studio.vercel.app';
 
 export const API_BASE = Platform.OS === 'web' ? (process.env.EXPO_PUBLIC_API_BASE ?? '') : NATIVE_BASE;
 
@@ -41,7 +41,7 @@ async function call<T>(path: string, body?: unknown, timeoutMs = 60_000): Promis
 
 export interface Health {
   ok: boolean;
-  ai: 'gemini' | 'demo';
+  ai: string;
   model: string | null;
 }
 
@@ -51,4 +51,6 @@ export const api = {
     call<TranscriptResult>('/api/transcribe', { mode, audio, language }),
   coach: (req: CoachRequest) => call<CoachReport>('/api/coach', req),
   turn: (req: TurnRequest) => call<TurnResponse>('/api/turn', req, 55_000),
+  tts: (text: string, lang: string, gender: 'female' | 'male' = 'female') =>
+    call<{ audio: string; mime: string; voice: string }>('/api/tts', { text, lang, gender }, 20_000),
 };

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Speech Grok",
+    "name": "Speech Coach",
     "slug": "speech-grok",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -30,8 +30,8 @@
       "favicon": "./assets/favicon.png",
       "output": "static",
       "bundler": "metro",
-      "name": "Speech Grok",
-      "shortName": "Speech Grok",
+      "name": "Speech Coach",
+      "shortName": "Speech Coach",
       "themeColor": "#0B1020",
       "backgroundColor": "#0B1020",
       "lang": "ko"
@@ -47,14 +47,14 @@
     ],
     "scheme": "speechgrok",
     "backgroundColor": "#0B1020",
-    "description": "AI 말하기 멘토 – 발표·인터뷰·대화·지식 설명 코칭",
+    "description": "말하기 코치 · Speech Coach – 발표·면접·설명·대화 연습을 7개 언어로",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0B1020"
     },
     "extra": {
-      "apiBase": "https://speech-grok.netlify.app"
+      "apiBase": "https://speech-coach-studio.vercel.app"
     }
   }
 }

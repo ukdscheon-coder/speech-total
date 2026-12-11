@@ -16,7 +16,7 @@ export default function RootLayout() {
           headerBackTitle: '뒤로',
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false, title: 'Speech Grok' }} />
+        <Stack.Screen name="index" options={{ headerShown: false, title: 'Speech Coach' }} />
         <Stack.Screen name="setup/[mode]" options={{ title: '세션 준비' }} />
         <Stack.Screen name="session/monologue" options={{ title: '녹음', gestureEnabled: false }} />
         <Stack.Screen name="session/dialogue" options={{ title: '양방향 대화', gestureEnabled: false }} />

@@ -1,45 +1,50 @@
 import { Link, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { tr, type Key } from '../core/i18n';
+import { LANG_ORDER, LANGUAGES } from '../core/languages';
 import { MODES, MODE_ORDER } from '../core/modes';
 import { streakDays, todaysGoal } from '../core/progress';
+import { setUiLang, useUiLang } from '../features/settings/store';
 import { useSessions } from '../features/sessions/useSessions';
 import { api, type Health } from '../services/api';
 import { Badge, Card, H1, H2, P, Row, Screen, styles as ui } from '../ui/components';
 import { colors, radius, scoreColor, space } from '../ui/theme';
 
 export default function Home() {
+  const L = useUiLang();
   const sessions = useSessions() ?? [];
   const [health, setHealth] = useState<Health | null | 'offline'>(null);
   useEffect(() => {
     api.health().then(setHealth).catch(() => setHealth('offline'));
   }, []);
 
+  const status =
+    health === null ? null : health === 'offline' ? { label: tr(L, 'offline'), color: colors.bad } : health.ai === 'demo' ? { label: tr(L, 'demo'), color: colors.warn } : { label: tr(L, 'live'), color: colors.good };
+
   return (
     <Screen edges={['top', 'bottom']}>
-      <View style={{ gap: 6, marginTop: space(2) }}>
+      <View style={{ gap: 8, marginTop: space(2) }}>
         <Row style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <H1>Speech Grok</H1>
-          {health === null ? null : health === 'offline' ? (
-            <Badge label="오프라인" color={colors.bad} />
-          ) : health.ai === 'gemini' ? (
-            <Badge label="AI 연결됨" color={colors.good} />
-          ) : (
-            <Badge label="데모 모드" color={colors.warn} />
-          )}
+          <H1>Speech Coach</H1>
+          {status ? <Badge label={status.label} color={status.color} /> : null}
         </Row>
-        <P sub>말로 설명하는 힘이 실력의 증거가 되는 시대. 듣고, 분석하고, 한 번에 하나씩 코칭해요.</P>
+        <P sub>{tr(L, 'tagline')}</P>
       </View>
 
-      <Card accent={colors.accent2}>
+      <Card accent={colors.accent}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={ui.small}>오늘의 목표</Text>
-          {sessions.length ? <Text style={ui.small}>🔥 {streakDays(sessions)}일 연속 · 총 {sessions.length}회</Text> : null}
+          <Text style={ui.small}>{tr(L, 'todayGoal')}</Text>
+          {sessions.length ? (
+            <Text style={ui.small}>
+              {tr(L, 'streak', { n: streakDays(sessions) })} · {tr(L, 'total', { n: sessions.length })}
+            </Text>
+          ) : null}
         </Row>
         <P>{todaysGoal(sessions)}</P>
       </Card>
 
-      <H2>무엇을 연습할까요?</H2>
+      <H2>{tr(L, 'pick')}</H2>
       <View style={{ gap: space(3) }}>
         {MODE_ORDER.map((id) => {
           const m = MODES[id];
@@ -47,15 +52,14 @@ export default function Home() {
             <Pressable
               key={id}
               onPress={() => router.push({ pathname: '/setup/[mode]', params: { mode: id } })}
-              style={({ pressed }) => [s.mode, { borderColor: m.color, opacity: pressed ? 0.85 : 1 }]}
+              style={({ pressed }) => [s.mode, { borderLeftColor: m.color, opacity: pressed ? 0.85 : 1 }]}
             >
-              <Text style={s.emoji}>{m.emoji}</Text>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Row style={{ alignItems: 'center' }}>
-                  <Text style={s.modeTitle}>{m.title}</Text>
-                  <Badge label={m.interaction === 'dialogue' ? '양방향' : '녹음 분석'} color={m.color} />
+              <View style={{ flex: 1, gap: 4 }}>
+                <Row style={{ alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <Text style={s.modeTitle}>{tr(L, `mode.${id}.title` as Key)}</Text>
+                                    <Badge label={m.interaction === 'dialogue' ? (L === 'ko' ? '대화형' : '2-way') : L === 'ko' ? '녹음' : 'Record'} color={m.color} />
                 </Row>
-                <Text style={ui.small}>{m.subtitle}</Text>
+                <Text style={ui.small}>{tr(L, `mode.${id}.subtitle` as Key)}</Text>
               </View>
             </Pressable>
           );
@@ -65,9 +69,9 @@ export default function Home() {
       {sessions.length > 0 && (
         <>
           <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-            <H2>최근 세션</H2>
+            <H2>{tr(L, 'recent')}</H2>
             <Link href="/history" style={s.link}>
-              성장 기록 보기 →
+              {tr(L, 'seeHistory')}
             </Link>
           </Row>
           {sessions.slice(0, 3).map((x) => (
@@ -76,9 +80,9 @@ export default function Home() {
                 <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                   <View style={{ flex: 1 }}>
                     <Text style={ui.p} numberOfLines={1}>
-                      {MODES[x.mode].emoji} {x.title}
+                      {x.title}
                     </Text>
-                    <Text style={ui.small}>{new Date(x.createdAt).toLocaleString('ko-KR')}</Text>
+                    <Text style={ui.small}>{new Date(x.createdAt).toLocaleString(L === 'ko' ? 'ko-KR' : undefined)}</Text>
                   </View>
                   <Text style={[s.score, { color: scoreColor(x.report.overall) }]}>{x.report.overall}</Text>
                 </Row>
@@ -87,8 +91,19 @@ export default function Home() {
           ))}
         </>
       )}
+
+      <View style={s.langRow}>
+        {LANG_ORDER.map((code) => {
+          const active = code === L;
+          return (
+            <Pressable key={code} onPress={() => setUiLang(code)} accessibilityRole="button" style={[s.langChip, active && s.langChipOn]}>
+              <Text style={[s.langText, active && { color: colors.onAccent }]}>{LANGUAGES[code].native}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
       <Link href="/about" style={[s.link, { textAlign: 'center', marginTop: space(2) }]}>
-        앱 정보 · 개인정보
+        {tr(L, 'about')}
       </Link>
     </Screen>
   );
@@ -102,11 +117,15 @@ const s = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderLeftWidth: 5,
+    borderColor: colors.border,
+    borderLeftWidth: 4,
     padding: space(4),
   },
-  emoji: { fontSize: 30 },
   modeTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
-  link: { color: colors.accent2, fontWeight: '600' },
-  score: { fontSize: 22, fontWeight: '800' },
+  link: { color: colors.accent, fontWeight: '600' },
+  score: { fontSize: 22, fontWeight: '700' },
+  langRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: space(4) },
+  langChip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  langChipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  langText: { color: colors.sub, fontSize: 13, fontWeight: '600' },
 });

@@ -8,6 +8,8 @@ import { currentDraft } from '../../features/coaching/draft';
 import { STAGE_LABEL, finishDialogue, type Stage } from '../../features/coaching/pipeline';
 import { useRecorder } from '../../features/recording/useRecorder';
 import { speak, stopSpeaking } from '../../features/voice/tts';
+import { tr } from '../../core/i18n';
+import { useUiLang } from '../../features/settings/store';
 import { api } from '../../services/api';
 import { Badge, Button, P, styles as ui } from '../../ui/components';
 import { RecordButton } from '../../ui/RecordButton';
@@ -16,11 +18,12 @@ import { colors, radius, scoreColor, space } from '../../ui/theme';
 type Phase = 'asking' | 'ready' | 'recording' | 'thinking' | 'done' | 'reporting' | 'error';
 
 export default function DialogueSession() {
+  const L = useUiLang();
   const draft = currentDraft();
   const mode = draft?.mode === 'proof' ? 'proof' : 'interview';
   const m = MODES[mode];
   const sc = getScenario(mode, draft?.scenarioId ?? '');
-  const lang = sc.language;
+  const lang = draft?.context.targetLang ?? sc.language;
   const rec = useRecorder();
   const [turns, setTurns] = useState<DialogueTurn[]>([]);
   const [phase, setPhase] = useState<Phase>('asking');
@@ -125,7 +128,7 @@ export default function DialogueSession() {
     return (
       <SafeAreaView style={[ui.screen, { alignItems: 'center', justifyContent: 'center', gap: space(4) }]}>
         <ActivityIndicator size="large" color={m.color} />
-        <Text style={ui.h2}>{stage ? STAGE_LABEL[stage] : '리포트 준비 중…'}</Text>
+        <Text style={ui.h2}>{stage ? STAGE_LABEL[stage] : tr(L, 'report')}</Text>
       </SafeAreaView>
     );
   }
@@ -145,19 +148,19 @@ export default function DialogueSession() {
         {turns.map((t, i) =>
           t.role === 'ai' ? (
             <View key={i} style={[s.bubble, s.ai, { borderColor: m.color }]}>
-              <Text style={s.who}>{mode === 'proof' ? '검증관' : '면접관'}</Text>
+              <Text style={s.who}>{mode === 'proof' ? tr(L, 'examiner') : tr(L, 'interviewer')}</Text>
               <Text style={ui.p}>{t.text}</Text>
               <Pressable onPress={() => speak(t.text, lang)}>
-                <Text style={s.replay}>🔊 다시 듣기</Text>
+                <Text style={s.replay}>{tr(L, 'replay')}</Text>
               </Pressable>
             </View>
           ) : (
             <View key={i} style={[s.bubble, s.user]}>
-              <Text style={s.who}>나</Text>
+              <Text style={s.who}>{tr(L, 'me')}</Text>
               <Text style={ui.p}>{t.text}</Text>
               {t.feedback ? (
                 <View style={s.feedback}>
-                  <Text style={[ui.small, { color: colors.text }]}>💡 {t.feedback}</Text>
+                  <Text style={[ui.small, { color: colors.text }]}>{t.feedback}</Text>
                   {t.score ? <Text style={[s.turnScore, { color: scoreColor(t.score) }]}>{t.score}</Text> : null}
                 </View>
               ) : null}
@@ -167,7 +170,7 @@ export default function DialogueSession() {
         {(phase === 'asking' || phase === 'thinking') && (
           <View style={[s.bubble, s.ai, { borderColor: colors.border, flexDirection: 'row', gap: 8, alignItems: 'center' }]}>
             <ActivityIndicator color={m.color} />
-            <Text style={ui.small}>{phase === 'asking' ? '질문을 준비하고 있어요…' : '답변을 듣고 분석하는 중…'}</Text>
+            <Text style={ui.small}>{phase === 'asking' ? tr(L, 'preparing') : tr(L, 'thinking')}</Text>
           </View>
         )}
         {error ? (
@@ -214,11 +217,11 @@ export default function DialogueSession() {
             {!rec.isRecording && (
               <View style={s.links}>
                 <Pressable onPress={() => setTyping(true)} disabled={phase !== 'ready'}>
-                  <Text style={s.link}>⌨️ 글로 답하기</Text>
+                  <Text style={s.link}>{tr(L, 'typeAnswer')}</Text>
                 </Pressable>
                 {answered > 0 && (
                   <Pressable onPress={makeReport}>
-                    <Text style={s.link}>여기서 끝내고 리포트 받기</Text>
+                    <Text style={s.link}>{tr(L, 'finish')}</Text>
                   </Pressable>
                 )}
               </View>

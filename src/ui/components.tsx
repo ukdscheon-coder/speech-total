@@ -57,7 +57,7 @@ export function Button({
         { backgroundColor: bg, borderColor: variant === 'ghost' ? colors.border : bg, opacity: disabled ? 0.4 : pressed ? 0.8 : 1 },
       ]}
     >
-      {loading ? <ActivityIndicator color={colors.text} /> : <Text style={styles.btnText}>{title}</Text>}
+      {loading ? <ActivityIndicator color={colors.onAccent} /> : <Text style={styles.btnText}>{title}</Text>}
     </Pressable>
   );
 }
@@ -133,7 +133,7 @@ export const styles = StyleSheet.create({
   p: { color: colors.text, fontSize: 15, lineHeight: 22 },
   small: { color: colors.sub, fontSize: 12.5, lineHeight: 18 },
   btn: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: radius.md, alignItems: 'center', borderWidth: 1 },
-  btnText: { color: colors.text, fontWeight: '700', fontSize: 16 },
+  btnText: { color: colors.onAccent, fontWeight: '700', fontSize: 16 },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface2 },
   chipText: { color: colors.sub, fontWeight: '600', fontSize: 14 },
   badge: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, alignSelf: 'flex-start' },

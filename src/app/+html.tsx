@@ -11,7 +11,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>Speech Grok · AI 말하기 멘토</title>
+        <title>Speech Coach · 말하기 코치</title>
         <meta name="description" content="발표·인터뷰·대화·지식 설명을 듣고 분석해 코칭하는 AI 말하기 멘토" />
         <meta name="theme-color" content="#0B1020" />
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -19,7 +19,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Speech Grok" />
+        <meta name="apple-mobile-web-app-title" content="Speech Coach" />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: 'body{background:#0B1020;}' }} />
         <script

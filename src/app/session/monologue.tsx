@@ -1,4 +1,6 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { tr } from '../../core/i18n';
+import { useUiLang } from '../../features/settings/store';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { MAX_RECORD_SEC, MODES, getScenario, isModeId } from '../../core/modes';
@@ -12,6 +14,7 @@ import { colors, space } from '../../ui/theme';
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default function MonologueSession() {
+  const L = useUiLang();
   const params = useLocalSearchParams<{ mode: string }>();
   const mode = isModeId(params.mode) ? params.mode : 'presentation';
   const draft = getDraft(mode);
@@ -87,7 +90,7 @@ export default function MonologueSession() {
           level={rec.level}
           onPress={toggle}
           color={m.color}
-          label={rec.isRecording ? '다 말했으면 눌러서 분석 받기' : mode === 'conversation' ? '눌러서 대화 녹음 시작' : '눌러서 말하기 시작'}
+          label={rec.isRecording ? tr(L, 'stopRecord') : mode === 'conversation' ? '눌러서 대화 녹음 시작' : tr(L, 'speakNow')}
         />
         {rec.isRecording && rec.elapsedSec > MAX_RECORD_SEC - 30 ? (
           <Text style={[ui.small, { color: colors.warn }]}>곧 최대 길이(5분)에 도달해요.</Text>

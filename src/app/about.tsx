@@ -10,9 +10,9 @@ export default function About() {
   return (
     <Screen>
       <Card>
-        <H2>Speech Grok</H2>
+        <H2>Speech Coach</H2>
         <P sub>
-          AI가 글을 대신 써 주는 시대에는 "직접 말로 설명할 수 있는가"가 실력과 작성 여부를 증명합니다. Speech Grok은 발표·인터뷰·대화·지식 설명을 듣고 분석해, 한 번에 하나씩 고칠 점을 알려 주는 말하기 멘토입니다.
+          AI가 글을 대신 써 주는 시대에는 "직접 말로 설명할 수 있는가"가 실력과 작성 여부를 증명합니다. Speech Coach는 발표·인터뷰·대화·지식 설명을 듣고 분석해, 한 번에 하나씩 고칠 점을 알려 주는 말하기 멘토입니다.
         </P>
       </Card>
       <Card>
