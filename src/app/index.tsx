@@ -5,6 +5,9 @@ import { tr, type Key } from '../core/i18n';
 import { LANG_ORDER, LANGUAGES, type LangCode } from '../core/languages';
 import { MODES, MODE_ORDER } from '../core/modes';
 import { streakDays, todaysGoal } from '../core/progress';
+import { DAILY_UI, dailySentence, dateKey, meaningFor } from '../core/daily';
+import { useDailyDone } from '../features/daily/store';
+import { speak } from '../features/voice/tts';
 import { setUiLang, useUiLang } from '../features/settings/store';
 import { useSessions } from '../features/sessions/useSessions';
 import { api, type Health } from '../services/api';
@@ -28,6 +31,9 @@ export default function Home() {
   const [health, setHealth] = useState<Health | null | 'offline'>(null);
   const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
   const buttonRef = useRef<ComponentRef<typeof View>>(null);
+  const today = new Date();
+  const daily = dailySentence(L, today);
+  const [dailyDone, toggleDaily] = useDailyDone(dateKey(today));
 
   useEffect(() => {
     api.health().then(setHealth).catch(() => setHealth('offline'));
@@ -114,6 +120,21 @@ export default function Home() {
         <P>{todaysGoal(sessions, L)}</P>
       </Card>
 
+      <Card>
+        <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={ui.small}>{DAILY_UI[L].title}</Text>
+          <Pressable onPress={() => speak(daily.text, L)} accessibilityRole="button" accessibilityLabel={DAILY_UI[L].listen} style={s.listen}>
+            <Text style={s.listenText}>▶ {DAILY_UI[L].listen}</Text>
+          </Pressable>
+        </Row>
+        <Text style={s.dailyText}>{daily.text}</Text>
+        <Text style={ui.small}>{meaningFor(daily, L)}</Text>
+        <Pressable onPress={toggleDaily} accessibilityRole="checkbox" accessibilityState={{ checked: dailyDone }} style={s.markRow}>
+          <View style={[s.box, dailyDone && s.boxOn]}>{dailyDone ? <Text style={s.tick}>✓</Text> : null}</View>
+          <Text style={[ui.small, dailyDone && { color: colors.accent, fontWeight: '600' }]}>{dailyDone ? DAILY_UI[L].done : DAILY_UI[L].mark}</Text>
+        </Pressable>
+      </Card>
+
       <H2>{tr(L, 'pick')}</H2>
       <View style={{ gap: space(3) }}>
         {MODE_ORDER.map((id) => {
@@ -196,6 +217,13 @@ const s = StyleSheet.create({
   },
   langButtonText: { color: colors.text, fontSize: 13, fontWeight: '600' },
   flag: { width: 22, height: 15, borderRadius: 2 },
+  dailyText: { color: colors.text, fontSize: 20, fontWeight: '700', lineHeight: 28, marginTop: space(2) },
+  listen: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: colors.bg },
+  listenText: { color: colors.accent, fontSize: 13, fontWeight: '700' },
+  markRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: space(3) },
+  box: { width: 20, height: 20, borderRadius: 5, borderWidth: 1.5, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
+  boxOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  tick: { color: colors.onAccent, fontSize: 13, fontWeight: '700' },
   menu: {
     position: 'absolute',
     minWidth: 160,
