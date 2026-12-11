@@ -32,8 +32,8 @@
       "bundler": "metro",
       "name": "Speech Coach",
       "shortName": "Speech Coach",
-      "themeColor": "#0B1020",
-      "backgroundColor": "#0B1020",
+      "themeColor": "#F6F4EF",
+      "backgroundColor": "#F6F4EF",
       "lang": "ko"
     },
     "plugins": [
@@ -46,12 +46,12 @@
       ]
     ],
     "scheme": "speechgrok",
-    "backgroundColor": "#0B1020",
+    "backgroundColor": "#F6F4EF",
     "description": "말하기 코치 · Speech Coach – 발표·면접·설명·대화 연습을 7개 언어로",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0B1020"
+      "backgroundColor": "#F6F4EF"
     },
     "extra": {
       "apiBase": "https://speech-coach-studio.vercel.app"
