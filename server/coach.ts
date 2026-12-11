@@ -20,6 +20,6 @@ export default handler(async (req) => {
   const schema = coachSchema(MODES[body.mode].rubric.map((r) => r.key), extra);
   const { data, model } = await generateJson<unknown>({ ...coachPrompt(body), schema, temperature: 0.5 });
   return json({ ...normalizeReport(data, body, false), model });
-});
+}, { perMinute: 20 });
 
 export const config: Config = { path: '/api/coach', method: ['POST', 'OPTIONS'], rateLimit: rateLimit(20) };

@@ -34,6 +34,6 @@ export default handler(async (req) => {
     timeoutMs: 40_000,
   });
   return json({ ...normalizeTurn(data, false, turnReq.text), model });
-});
+}, { perMinute: 30 });
 
 export const config: Config = { path: '/api/turn', method: ['POST', 'OPTIONS'], rateLimit: rateLimit(30) };

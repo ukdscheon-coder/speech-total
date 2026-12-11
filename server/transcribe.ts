@@ -17,6 +17,6 @@ export default handler(async (req) => {
   const p = transcribePrompt(mode, str(body.language, 10));
   const { data, model } = await generateJson<unknown>({ ...p, audio, schema: transcriptSchema, temperature: 0 });
   return json({ ...normalizeTranscript(data, false), model });
-});
+}, { perMinute: 20 });
 
 export const config: Config = { path: '/api/transcribe', method: ['POST', 'OPTIONS'], rateLimit: rateLimit(20) };
