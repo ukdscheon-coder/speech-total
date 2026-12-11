@@ -14,8 +14,6 @@ export interface LangDef {
   native: string;
   /** 영어 이름 (AI 프롬프트에 씀) */
   english: string;
-  /** 선택 버튼에 붙이는 국기 이모지 */
-  flag: string;
   ttsLocale: string;
   voice: string;
   voiceMale: string;
@@ -24,13 +22,13 @@ export interface LangDef {
 export const LANG_ORDER: LangCode[] = ['ko', 'en', 'ja', 'zh', 'vi', 'es', 'fr'];
 
 export const LANGUAGES: Record<LangCode, LangDef> = {
-  ko: { code: 'ko', native: '한국어', english: 'Korean', flag: '🇰🇷', ttsLocale: 'ko-KR', voice: 'ko-KR-Chirp3-HD-Aoede', voiceMale: 'ko-KR-Chirp3-HD-Charon' },
-  en: { code: 'en', native: 'English', english: 'English', flag: '🇬🇧', ttsLocale: 'en-US', voice: 'en-US-Chirp3-HD-Aoede', voiceMale: 'en-US-Chirp3-HD-Charon' },
-  ja: { code: 'ja', native: '日本語', english: 'Japanese', flag: '🇯🇵', ttsLocale: 'ja-JP', voice: 'ja-JP-Chirp3-HD-Aoede', voiceMale: 'ja-JP-Chirp3-HD-Charon' },
-  zh: { code: 'zh', native: '中文', english: 'Simplified Chinese', flag: '🇨🇳', ttsLocale: 'cmn-CN', voice: 'cmn-CN-Chirp3-HD-Aoede', voiceMale: 'cmn-CN-Chirp3-HD-Charon' },
-  vi: { code: 'vi', native: 'Tiếng Việt', english: 'Vietnamese', flag: '🇻🇳', ttsLocale: 'vi-VN', voice: 'vi-VN-Chirp3-HD-Aoede', voiceMale: 'vi-VN-Chirp3-HD-Charon' },
-  es: { code: 'es', native: 'Español', english: 'Spanish', flag: '🇪🇸', ttsLocale: 'es-ES', voice: 'es-ES-Chirp3-HD-Aoede', voiceMale: 'es-ES-Chirp3-HD-Charon' },
-  fr: { code: 'fr', native: 'Français', english: 'French', flag: '🇫🇷', ttsLocale: 'fr-FR', voice: 'fr-FR-Chirp3-HD-Aoede', voiceMale: 'fr-FR-Chirp3-HD-Charon' },
+  ko: { code: 'ko', native: '한국어', english: 'Korean', ttsLocale: 'ko-KR', voice: 'ko-KR-Chirp3-HD-Aoede', voiceMale: 'ko-KR-Chirp3-HD-Charon' },
+  en: { code: 'en', native: 'English', english: 'English', ttsLocale: 'en-US', voice: 'en-US-Chirp3-HD-Aoede', voiceMale: 'en-US-Chirp3-HD-Charon' },
+  ja: { code: 'ja', native: '日本語', english: 'Japanese', ttsLocale: 'ja-JP', voice: 'ja-JP-Chirp3-HD-Aoede', voiceMale: 'ja-JP-Chirp3-HD-Charon' },
+  zh: { code: 'zh', native: '中文', english: 'Simplified Chinese', ttsLocale: 'cmn-CN', voice: 'cmn-CN-Chirp3-HD-Aoede', voiceMale: 'cmn-CN-Chirp3-HD-Charon' },
+  vi: { code: 'vi', native: 'Tiếng Việt', english: 'Vietnamese', ttsLocale: 'vi-VN', voice: 'vi-VN-Chirp3-HD-Aoede', voiceMale: 'vi-VN-Chirp3-HD-Charon' },
+  es: { code: 'es', native: 'Español', english: 'Spanish', ttsLocale: 'es-ES', voice: 'es-ES-Chirp3-HD-Aoede', voiceMale: 'es-ES-Chirp3-HD-Charon' },
+  fr: { code: 'fr', native: 'Français', english: 'French', ttsLocale: 'fr-FR', voice: 'fr-FR-Chirp3-HD-Aoede', voiceMale: 'fr-FR-Chirp3-HD-Charon' },
 };
 
 export function isLangCode(v: unknown): v is LangCode {

@@ -1,8 +1,8 @@
 import { Link, router } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Dimensions, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, Modal, Pressable, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 import { tr, type Key } from '../core/i18n';
-import { LANG_ORDER, LANGUAGES } from '../core/languages';
+import { LANG_ORDER, LANGUAGES, type LangCode } from '../core/languages';
 import { MODES, MODE_ORDER } from '../core/modes';
 import { streakDays, todaysGoal } from '../core/progress';
 import { setUiLang, useUiLang } from '../features/settings/store';
@@ -10,6 +10,17 @@ import { useSessions } from '../features/sessions/useSessions';
 import { api, type Health } from '../services/api';
 import { Badge, Card, H1, H2, P, Row, Screen, styles as ui } from '../ui/components';
 import { colors, radius, scoreColor, space } from '../ui/theme';
+
+/** 언어별 국기 그림 (assets/flags) */
+const FLAGS: Record<LangCode, ImageSourcePropType> = {
+  ko: require('../../assets/flags/kr.png'),
+  en: require('../../assets/flags/gb.png'),
+  ja: require('../../assets/flags/jp.png'),
+  zh: require('../../assets/flags/cn.png'),
+  vi: require('../../assets/flags/vn.png'),
+  es: require('../../assets/flags/es.png'),
+  fr: require('../../assets/flags/fr.png'),
+};
 
 export default function Home() {
   const L = useUiLang();
@@ -50,9 +61,12 @@ export default function Home() {
               accessibilityState={{ expanded: menu !== null }}
               style={s.langButton}
             >
-              <Text style={s.langButtonText}>
-                {LANGUAGES[L].flag} {LANGUAGES[L].native} {menu ? '▴' : '▾'}
-              </Text>
+              <Row style={{ alignItems: 'center', gap: 6 }}>
+                <Image source={FLAGS[L]} style={s.flag} />
+                <Text style={s.langButtonText}>
+                  {LANGUAGES[L].native} {menu ? '▴' : '▾'}
+                </Text>
+              </Row>
             </Pressable>
           </Row>
         </Row>
@@ -76,9 +90,10 @@ export default function Home() {
                   accessibilityState={{ selected: active }}
                   style={({ pressed }) => [s.menuItem, pressed && { backgroundColor: colors.bg }]}
                 >
-                  <Text style={[s.menuText, active && { color: colors.accent, fontWeight: '700' }]}>
-                    {LANGUAGES[code].flag} {LANGUAGES[code].native}
-                  </Text>
+                  <Row style={{ alignItems: 'center', gap: 10 }}>
+                    <Image source={FLAGS[code]} style={s.flag} />
+                    <Text style={[s.menuText, active && { color: colors.accent, fontWeight: '700' }]}>{LANGUAGES[code].native}</Text>
+                  </Row>
                   {active ? <Text style={s.check}>✓</Text> : null}
                 </Pressable>
               );
@@ -180,6 +195,7 @@ const s = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   langButtonText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  flag: { width: 22, height: 15, borderRadius: 2 },
   menu: {
     position: 'absolute',
     minWidth: 160,
