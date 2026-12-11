@@ -1,6 +1,6 @@
 import { Link, router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Dimensions, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { tr, type Key } from '../core/i18n';
 import { LANG_ORDER, LANGUAGES } from '../core/languages';
 import { MODES, MODE_ORDER } from '../core/modes';
@@ -15,13 +15,25 @@ export default function Home() {
   const L = useUiLang();
   const sessions = useSessions() ?? [];
   const [health, setHealth] = useState<Health | null | 'offline'>(null);
-  const [langOpen, setLangOpen] = useState(false);
+  const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
+  const buttonRef = useRef<ComponentRef<typeof View>>(null);
+
   useEffect(() => {
     api.health().then(setHealth).catch(() => setHealth('offline'));
   }, []);
 
   const status =
     health === null ? null : health === 'offline' ? { label: tr(L, 'offline'), color: colors.bad } : health.ai === 'demo' ? { label: tr(L, 'demo'), color: colors.warn } : { label: tr(L, 'live'), color: colors.good };
+
+  /** 버튼 바로 아래에 목록을 띄우기 위해 버튼의 화면 위치를 잽니다. */
+  function openMenu() {
+    buttonRef.current?.measureInWindow((x, y, w, h) => {
+      setMenu({ top: y + h + 6, right: Dimensions.get('window').width - (x + w) });
+    });
+  }
+  function closeMenu() {
+    setMenu(null);
+  }
 
   return (
     <Screen edges={['top', 'bottom']}>
@@ -30,15 +42,27 @@ export default function Home() {
           <H1>Speech Coach</H1>
           <Row style={{ alignItems: 'center', gap: 8 }}>
             {status ? <Badge label={status.label} color={status.color} /> : null}
-            <Pressable onPress={() => setLangOpen((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: langOpen }} style={s.langToggle}>
-              <Text style={s.langToggleText}>
-                {LANGUAGES[L].native} {langOpen ? '▴' : '▾'}
+            <Pressable
+              ref={buttonRef}
+              onPress={() => (menu ? closeMenu() : openMenu())}
+              accessibilityRole="button"
+              accessibilityLabel={tr(L, 'uiLang')}
+              accessibilityState={{ expanded: menu !== null }}
+              style={s.langButton}
+            >
+              <Text style={s.langButtonText}>
+                {LANGUAGES[L].native} {menu ? '▴' : '▾'}
               </Text>
             </Pressable>
           </Row>
         </Row>
-        {langOpen ? (
-          <View style={s.langPanel}>
+        <P sub>{tr(L, 'tagline')}</P>
+      </View>
+
+      <Modal visible={menu !== null} transparent animationType="fade" onRequestClose={closeMenu}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={closeMenu} accessibilityLabel={tr(L, 'uiLang')} />
+        {menu ? (
+          <View style={[s.menu, { top: menu.top, right: menu.right }]} accessibilityRole="menu">
             {LANG_ORDER.map((code) => {
               const active = code === L;
               return (
@@ -46,19 +70,20 @@ export default function Home() {
                   key={code}
                   onPress={() => {
                     setUiLang(code);
-                    setLangOpen(false);
+                    closeMenu();
                   }}
-                  accessibilityRole="button"
-                  style={[s.langChip, active && s.langChipOn]}
+                  accessibilityRole="menuitem"
+                  accessibilityState={{ selected: active }}
+                  style={({ pressed }) => [s.menuItem, pressed && { backgroundColor: colors.bg }]}
                 >
-                  <Text style={[s.langText, active && { color: colors.onAccent }]}>{LANGUAGES[code].native}</Text>
+                  <Text style={[s.menuText, active && { color: colors.accent, fontWeight: '700' }]}>{LANGUAGES[code].native}</Text>
+                  {active ? <Text style={s.check}>✓</Text> : null}
                 </Pressable>
               );
             })}
           </View>
         ) : null}
-        <P sub>{tr(L, 'tagline')}</P>
-      </View>
+      </Modal>
 
       <Card accent={colors.accent}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
@@ -144,12 +169,32 @@ const s = StyleSheet.create({
   modeTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
   link: { color: colors.accent, fontWeight: '600' },
   score: { fontSize: 22, fontWeight: '700' },
-  langToggle: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  langToggleText: { color: colors.text, fontSize: 13, fontWeight: '600' },
-  langPanel: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: space(3), borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  langButton: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  langButtonText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  menu: {
+    position: 'absolute',
+    minWidth: 160,
+    paddingVertical: 4,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    elevation: 6,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  menuItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 16, paddingVertical: 10, paddingHorizontal: 14 },
+  menuText: { color: colors.text, fontSize: 15 },
+  check: { color: colors.accent, fontSize: 15, fontWeight: '700' },
   footer: { marginTop: space(6), paddingTop: space(3), borderTopWidth: 1, borderTopColor: colors.border, alignItems: 'center' },
   footerLink: { color: colors.sub, fontSize: 13, fontWeight: '500' },
-  langChip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  langChipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  langText: { color: colors.sub, fontSize: 13, fontWeight: '600' },
 });
