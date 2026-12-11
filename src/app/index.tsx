@@ -51,7 +51,7 @@ export default function Home() {
               style={s.langButton}
             >
               <Text style={s.langButtonText}>
-                {LANGUAGES[L].native} {menu ? '▴' : '▾'}
+                {LANGUAGES[L].flag} {LANGUAGES[L].native} {menu ? '▴' : '▾'}
               </Text>
             </Pressable>
           </Row>
@@ -76,7 +76,9 @@ export default function Home() {
                   accessibilityState={{ selected: active }}
                   style={({ pressed }) => [s.menuItem, pressed && { backgroundColor: colors.bg }]}
                 >
-                  <Text style={[s.menuText, active && { color: colors.accent, fontWeight: '700' }]}>{LANGUAGES[code].native}</Text>
+                  <Text style={[s.menuText, active && { color: colors.accent, fontWeight: '700' }]}>
+                    {LANGUAGES[code].flag} {LANGUAGES[code].native}
+                  </Text>
                   {active ? <Text style={s.check}>✓</Text> : null}
                 </Pressable>
               );
