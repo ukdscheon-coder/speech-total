@@ -12,8 +12,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>Speech Coach · 말하기 코치</title>
-        <meta name="description" content="발표·인터뷰·대화·지식 설명을 듣고 분석해 코칭하는 AI 말하기 멘토" />
-        <meta name="theme-color" content="#0B1020" />
+        <meta name="description" content="발표·면접·설명·대화를 연습하고 한 가지씩 고쳐 주는 말하기 코치 (7개 언어)" />
+        <meta name="theme-color" content="#F6F4EF" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -21,7 +21,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Speech Coach" />
         <ScrollViewStyleReset />
-        <style dangerouslySetInnerHTML={{ __html: 'body{background:#0B1020;}' }} />
+        <style dangerouslySetInnerHTML={{ __html: 'body{background:#F6F4EF;}' }} />
         <script
           dangerouslySetInnerHTML={{
             __html: "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}",
