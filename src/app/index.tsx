@@ -15,6 +15,7 @@ export default function Home() {
   const L = useUiLang();
   const sessions = useSessions() ?? [];
   const [health, setHealth] = useState<Health | null | 'offline'>(null);
+  const [langOpen, setLangOpen] = useState(false);
   useEffect(() => {
     api.health().then(setHealth).catch(() => setHealth('offline'));
   }, []);
@@ -27,8 +28,35 @@ export default function Home() {
       <View style={{ gap: 8, marginTop: space(2) }}>
         <Row style={{ alignItems: 'center', justifyContent: 'space-between' }}>
           <H1>Speech Coach</H1>
-          {status ? <Badge label={status.label} color={status.color} /> : null}
+          <Row style={{ alignItems: 'center', gap: 8 }}>
+            {status ? <Badge label={status.label} color={status.color} /> : null}
+            <Pressable onPress={() => setLangOpen((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: langOpen }} style={s.langToggle}>
+              <Text style={s.langToggleText}>
+                {LANGUAGES[L].native} {langOpen ? '▴' : '▾'}
+              </Text>
+            </Pressable>
+          </Row>
         </Row>
+        {langOpen ? (
+          <View style={s.langPanel}>
+            {LANG_ORDER.map((code) => {
+              const active = code === L;
+              return (
+                <Pressable
+                  key={code}
+                  onPress={() => {
+                    setUiLang(code);
+                    setLangOpen(false);
+                  }}
+                  accessibilityRole="button"
+                  style={[s.langChip, active && s.langChipOn]}
+                >
+                  <Text style={[s.langText, active && { color: colors.onAccent }]}>{LANGUAGES[code].native}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
         <P sub>{tr(L, 'tagline')}</P>
       </View>
 
@@ -41,7 +69,7 @@ export default function Home() {
             </Text>
           ) : null}
         </Row>
-        <P>{todaysGoal(sessions)}</P>
+        <P>{todaysGoal(sessions, L)}</P>
       </Card>
 
       <H2>{tr(L, 'pick')}</H2>
@@ -57,7 +85,7 @@ export default function Home() {
               <View style={{ flex: 1, gap: 4 }}>
                 <Row style={{ alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <Text style={s.modeTitle}>{tr(L, `mode.${id}.title` as Key)}</Text>
-                                    <Badge label={m.interaction === 'dialogue' ? (L === 'ko' ? '대화형' : '2-way') : L === 'ko' ? '녹음' : 'Record'} color={m.color} />
+                  <Badge label={m.interaction === 'dialogue' ? (L === 'ko' ? '대화형' : '2-way') : L === 'ko' ? '녹음' : 'Record'} color={m.color} />
                 </Row>
                 <Text style={ui.small}>{tr(L, `mode.${id}.subtitle` as Key)}</Text>
               </View>
@@ -92,19 +120,11 @@ export default function Home() {
         </>
       )}
 
-      <View style={s.langRow}>
-        {LANG_ORDER.map((code) => {
-          const active = code === L;
-          return (
-            <Pressable key={code} onPress={() => setUiLang(code)} accessibilityRole="button" style={[s.langChip, active && s.langChipOn]}>
-              <Text style={[s.langText, active && { color: colors.onAccent }]}>{LANGUAGES[code].native}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={s.footer}>
+        <Link href="/about" style={s.footerLink}>
+          {tr(L, 'about')}
+        </Link>
       </View>
-      <Link href="/about" style={[s.link, { textAlign: 'center', marginTop: space(2) }]}>
-        {tr(L, 'about')}
-      </Link>
     </Screen>
   );
 }
@@ -124,7 +144,11 @@ const s = StyleSheet.create({
   modeTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
   link: { color: colors.accent, fontWeight: '600' },
   score: { fontSize: 22, fontWeight: '700' },
-  langRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: space(4) },
+  langToggle: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  langToggleText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  langPanel: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: space(3), borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  footer: { marginTop: space(6), paddingTop: space(3), borderTopWidth: 1, borderTopColor: colors.border, alignItems: 'center' },
+  footerLink: { color: colors.sub, fontSize: 13, fontWeight: '500' },
   langChip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   langChipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   langText: { color: colors.sub, fontSize: 13, fontWeight: '600' },
